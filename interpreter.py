@@ -16,3 +16,6 @@ def main():
         case "*":
             result = float(eq[0])*float(eq[2])
             print(f"{result:.1f}")
+
+
+main()
