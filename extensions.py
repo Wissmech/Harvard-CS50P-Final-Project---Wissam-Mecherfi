@@ -2,7 +2,7 @@
 
 def main():
     name = input("File name ")
-    ext = name.split(".")[-1]
+    ext = name.split(".")[-1].lower()
     if ext in ["gif","jpeg","png"]:
         print(f"image/{ext}")
     elif ext == "jpg"
