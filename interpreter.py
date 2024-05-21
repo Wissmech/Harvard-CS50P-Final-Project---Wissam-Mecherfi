@@ -1,6 +1,6 @@
 
 
-def main()
+def main():
     eq  = input("Expression: ").split(" ")
     op_used = eq[1]
     match op_used:
