@@ -3,10 +3,14 @@
 def main():
     name = input("File name ")
     ext = name.split(".")[-1]
-    if ext in ["gif","jpg","jpeg","png"]:
+    if ext in ["gif","jpeg","png"]:
         print(f"image/{ext}")
-    elif ext in ["pdf","txt","zip"]:
+    elif ext == "jpg"
+        print("image/jpeg")
+    elif ext in ["pdf","zip"]:
         print(f"application/{ext}")
+    elif ext == "txt"
+        print("text/plain")
     else:
         print("application/octet-stream")
 
