@@ -7,13 +7,13 @@ def main():
     if ext in [".gif",".jpeg",".png"]:
         print(f"image/{ext}")
 
-    elif ext == ".jpg"
+    elif ext == ".jpg":
         print("image/jpeg")
 
     elif ext in [".pdf",".zip"]:
         print(f"application/{ext}")
 
-    elif ext == ".txt"
+    elif ext == ".txt":
         print("text/plain")
 
     else:
