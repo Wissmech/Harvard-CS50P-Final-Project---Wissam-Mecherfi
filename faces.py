@@ -12,7 +12,19 @@ def convert(answer):
                 text[i] = "🙂"
             case ":(":
                 text[i] = "🙁"
+            case ":'(":
+                text[i] = "😢"
+            case "T_T":
+                text[i] = "😭"
+            case ":=(":
+                text[i] = "😭"
+            case "XD":
+                text[i] = "😆"
+            case ">:(":
+                text[i] = "😠"
     return " ".join(text)
+
+
 
 
 main()
