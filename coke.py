@@ -9,8 +9,7 @@ def main():
         if coin_gave in {5,10,25}:
             sum+=coin_gave
             rep-=coin_gave
-        if sum>=50:
-            print(f"Change Owed: {sum-50}")
+    print(f"Change Owed: {sum-50}")
 
 
 main()
