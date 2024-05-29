@@ -19,10 +19,9 @@ def is_valid(s):
          number_before = False
          for i in range(1,len(s)):
             if s[i].isdigit():
-                if s[i] == 0:
-                    if number_before == False:
-                        return False
-                    number_before = True
+                if s[i] == 0 and number_before == False:
+                    return False
+                number_before = True
                 if not s[i:].isdigit():
                     return False
     return True
