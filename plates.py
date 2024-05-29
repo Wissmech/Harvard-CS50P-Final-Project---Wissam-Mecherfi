@@ -17,8 +17,9 @@ def is_valid(s):
         return False
     else:
          for i in range(1,len(s)):
-            if s[i].isdigit() and not s[i:].isdigit():
-                return False
+            if s[i].isdigit():
+                if not s[i:].isdigit():
+                    return False
     return True
 
 
