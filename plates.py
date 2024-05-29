@@ -16,8 +16,8 @@ def is_valid(s):
     elif " " in s or "!" in s or "?" in s or "," in s or "'" in s or "." in s or "/" in s or ";" in s or ":" in s or "-" in s or "_" in s:
         return False
     else:
-        for i in range(1,len(s)-1):
-            if s[i].isdigit() and (s[i-1].isalpha() or s[i+1].isalpha()):
+         for i in range(1,len(s)):
+            if s[i].isdigit() and not s[i:].isdigit():
                 return False
     return True
 
