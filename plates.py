@@ -22,7 +22,7 @@ def is_valid(s):
                 if s[i] == 0:
                     if number_before == False:
                         return False
-                number_before = True
+                    number_before = True
                 if not s[i:].isdigit():
                     return False
     return True
