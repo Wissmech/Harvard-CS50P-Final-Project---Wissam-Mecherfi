@@ -1,4 +1,3 @@
-from math import ceil
 def main():
     while True:
         try:
