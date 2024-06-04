@@ -14,7 +14,7 @@ def main():
             elif result>100:
                 pass
             else:
-                print(f"{result:.1f}%")
+                print(f"{result:.0f}%")
                 return
         except ZeroDivisionError:
             pass
