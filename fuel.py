@@ -1,11 +1,10 @@
-from math import floor
-
+from math import ceil
 def main():
     while True:
         try:
             frac = input("Fraction: ")
             frac = frac.split("/")
-            result = floor((int(frac[0])/int(frac[1]))*100)
+            result = ceil((int(frac[0])/int(frac[1]))*100)
             if result<=1:
                 print("E")
                 return
