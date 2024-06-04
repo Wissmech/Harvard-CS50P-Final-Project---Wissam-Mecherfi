@@ -5,13 +5,15 @@ def main():
         try:
             frac = input("Fraction: ")
             frac = frac.split("/")
-            result = (int(frac[0])/int(frac[1]))*100
+            result = int((int(frac[0])/int(frac[1]))*100)
             if result<=1:
                 print("E")
                 return
-            elif result>=99:
+            elif result>=99 and result<=100:
                 print("F")
                 return
+            elif result>100:
+                pass
             else:
                 print(f"{result}%")
                 return
