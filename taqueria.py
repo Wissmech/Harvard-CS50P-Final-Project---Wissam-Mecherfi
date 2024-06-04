@@ -14,11 +14,12 @@ def main():
     total = 0
     try:
         while True:
-            order = input("Item: ").strip().title()
-            total+= menu[order]
-            print(f"Total: ${total:.2f}")
-    except KeyError:
-                pass
+            try:
+                order = input("Item: ").strip().title()
+                total+= menu[order]
+                print(f"Total: ${total:.2f}")
+            except KeyError:
+                    pass
     except EOFError:
         return
 
