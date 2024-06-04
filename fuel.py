@@ -4,7 +4,7 @@ def main():
         try:
             frac = input("Fraction: ")
             frac = frac.split("/")
-            result = ceil((int(frac[0])/int(frac[1]))*100)
+            result = (int(frac[0])/int(frac[1]))*100
             if result<=1:
                 print("E")
                 return
@@ -14,7 +14,7 @@ def main():
             elif result>100:
                 pass
             else:
-                print(f"{result}%")
+                print(f"{result:.1f}%")
                 return
         except ZeroDivisionError:
             pass
