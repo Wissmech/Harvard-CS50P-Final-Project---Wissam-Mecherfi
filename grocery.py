@@ -4,7 +4,7 @@ def main():
     d = {}
     while True:
         try:
-            grocery = input().strip()
+            grocery = input().strip().lower()
             if grocery in d.keys():
                 d[grocery]+=1
             else:
