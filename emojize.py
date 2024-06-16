@@ -5,12 +5,17 @@ data = emoji.EMOJI_DATA
 
 def main():
     sentence = input("Input: ").split(":")
-    for emoji,code in data.items():
-        name = code["en"]
-        if sentence[1] == name or sentence[1] == name.replace("_",""):
-            sentence[1] = emoji
-            print("".join(sentence))
-            return
+    for i in range(len(sentence)):
+        for emoji,code in data.items():
+            name = code["en"]
+            if len(sentence[i])<=4:  #short instruction to avoid looping over all items just for "," or "!!!" ...
+                break
+            elif "".join([":"]+sentence[i]+[":"]) == name or "".join([":"]+sentence[i]+[":"]) == name.replace("_",""):
+                sentence[i] = emoji
+                break
+    print("Output:","".join(sentence))
+    return
+
 
 
 main()
