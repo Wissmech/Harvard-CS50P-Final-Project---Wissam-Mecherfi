@@ -12,6 +12,5 @@ def main():
             return
 
 
-
-
+main()
 
