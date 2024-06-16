@@ -1,8 +1,9 @@
 
 import emoji
 
+data = emoji.EMOJI_DATA
+
 def main():
-    data = emoji.EMOJI_DATA
     sentence = input("Input: ").split(":")
     for emoji,code in data.items():
         name = code["en"]
