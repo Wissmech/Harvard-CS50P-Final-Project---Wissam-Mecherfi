@@ -1,5 +1,5 @@
 
-month = [
+months = [
     "January",
     "February",
     "March",
@@ -16,18 +16,24 @@ month = [
 def main():
     while True:
         try:
+
             date = input("Date: ").strip().title()
             if date.count("/") == 2:
-                date = date.split("/")
-                if len(date) == 3 and int(date[2])>=0 and int(date[2])<10000 and int(date[0])>=1 and int(date[0])<=12 and int(date[1])>=1 and int(date[1])<=31:
-                    print(f"{int(date[2]):04}-{int(date[0]):02}-{int(date[1]):02}")
+                month,day,year = date.split("/")
+                month,day,year = int(month),int(day),int(year)
+                if year>=0 and year<10000 and month>=1 and month<=12 and day>=1 and day<=31:
+                    print(f"{year:04}-{month:02}-{day:02}")
                     return
+
             elif date.count(",") == 1:
-                date.replace(",", "")
-                date = date.split()
-                if len(date) == 3 and date[0] in month and int(date[1])<=31 and int(date[1])>=1 and int(date[2])<=9999 and int(date[2])>=1:
-                    print(f"{int(date[2]):04}-{month.index(date[0])+1:02}-{int(date[1]):02}")
+                mont_day,year = date.split(",")
+                month,day = mont_day.split()
+                day, year = int(day), int(year)
+                month = month.strip().title()
+                if month in months and int(day)<=31 and int(day)>=1 and int(year)<=9999 and int(year)>=1:
+                    print(f"{year:04}-{months.index(month)+1:02}-{day:02}")
                     return
+
         except ValueError:
             pass
         except IndexError:
