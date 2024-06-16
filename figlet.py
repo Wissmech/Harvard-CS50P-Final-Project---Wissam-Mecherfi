@@ -20,7 +20,7 @@ def main():
             t = sys.argv[1]
             name = sys.argv[2]
 
-            if name not in figlet.getFonts() or t != "-f" and t != "--font":
+            if name not in figlet.getFonts() or (t != "-f" and t != "--font"):
                 print("Invalid usage")
                 sys.exit(1)
 
