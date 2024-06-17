@@ -19,7 +19,9 @@ def main():
                 print(error)
                 rep+=1
             except ValueError:
-                pass
+                print(error)
+                rep+=1
+
     print(f"Score: {total}")
     return
 
