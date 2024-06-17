@@ -1,5 +1,5 @@
 import random
-
+import sys
 
 def main():
     while True:
@@ -15,7 +15,7 @@ def main():
 
                     elif nb_to_guess == nb_from_user:
                         print("Just right!")
-                        return
+                        sys.exit()
                     elif nb_from_user<=nb_to_guess:
                         print("Too small!")
                     elif nb_from_user>=nb_to_guess:
