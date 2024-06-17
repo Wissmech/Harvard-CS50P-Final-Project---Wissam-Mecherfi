@@ -5,7 +5,7 @@ def main():
     while True:
         try:
             nb_max = int(input("Level: "))
-            nb_to_guess = random.randint(1,nb_max)
+            nb_to_guess = random.randint(1,nb_max)    #with this line we are sure that nb_max>0 if it is not the case there is an error raised ...
             while True:
                 try:
                     nb_from_user = int(input("Guess: "))
