@@ -6,40 +6,37 @@ figlet = Figlet()
 
 
 def main():
-    while True:
-        try:
-            if len(sys.argv) == 1:
-                text = input("Input: ")
-                f = choice(figlet.getFonts())
-                figlet.setFont(font=f)
+    try:
+        if len(sys.argv) == 1:
+            text = input("Input: ")
+            f = choice(figlet.getFonts())
+            figlet.setFont(font=f)
 
-                print("Output:",figlet.renderText(text))
-                return
+            print("Output:",figlet.renderText(text))
+            return
 
-            elif len(sys.argv) == 3:
-                t = sys.argv[1]
-                name = sys.argv[2]
+        elif len(sys.argv) == 3:
+            t = sys.argv[1]
+            name = sys.argv[2]
 
-                if name not in figlet.getFonts() or (t != "-f" and t != "--font"):
-                    print("Invalid usage")
-                    sys.exit(1)
-
-                text = input("Input: ")
-
-                figlet.setFont(font=name)
-                print("Output:",figlet.renderText(text))
-                return
-
-            else:
+            if name not in figlet.getFonts() or (t != "-f" and t != "--font"):
                 print("Invalid usage")
                 sys.exit(1)
 
-        except Exception:
+            text = input("Input: ")
+
+            figlet.setFont(font=name)
+            print("Output:",figlet.renderText(text))
+            return
+
+        else:
             print("Invalid usage")
             sys.exit(1)
 
-        except EOFError:   #Ctrl+D -> if the user has misspelled the sentence
-            pass
+    except Exception:
+        print("Invalid usage")
+        sys.exit(1)
+
 
 
 
