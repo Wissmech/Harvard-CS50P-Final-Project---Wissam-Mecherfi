@@ -20,7 +20,8 @@ def main():
                 rep+=1
             except (ValueError,Exception):
                 pass
-    return total
+    print(f"Score: {total}")
+    return
 
 
 def get_level():
