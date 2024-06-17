@@ -15,7 +15,7 @@ def main():
             print(f"{txt} {names[0]}")
         else:
             txt2 = ", ".join(names[:-1]) + ", and " + names[-1]
-            print(f"{txt} {txt2})
+            print(f"{txt} {txt2}")
             return
 
 
