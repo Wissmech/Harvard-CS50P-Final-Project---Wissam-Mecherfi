@@ -15,11 +15,12 @@ def main():
                 if answer==result:
                     total+=1
                     break
-            except ValueError:
-                pass
-            finally:
                 print(error)
-        print(f"{x} + {y} = {result}")
+            except ValueError:
+                print(error)
+                pass
+        if answer!=result:
+            print(f"{x} + {y} = {result}")
 
     print(f"Score: {total}")
     return
