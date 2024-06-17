@@ -1,5 +1,6 @@
 
 import random
+import sys
 
 def main():
     lvl = get_level()
@@ -23,7 +24,7 @@ def main():
             print(f"{x} + {y} = {result}")
 
     print(f"Score: {total}")
-    return
+    sys.exit()
 
 
 def get_level():
@@ -38,10 +39,12 @@ def get_level():
     return level
 
 def generate_integer(lvl):
-    if lvl not in [1,2,3]:
-        raise ValueError()
-    return random.randint(10**(lvl-1),(10**(lvl))-1)
-
+    try:
+        if lvl not in [1,2,3]:
+            raise ValueError()
+        return random.randint(10**(lvl-1),(10**(lvl))-1)
+    except ValueError:
+        pass
 
 
 if __name__ == "__main__":
