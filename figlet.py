@@ -16,13 +16,14 @@ def main():
             return
 
         elif len(sys.argv) == 3:
-            text = input("Input: ")
             t = sys.argv[1]
             name = sys.argv[2]
 
             if name not in figlet.getFonts() or (t != "-f" and t != "--font"):
                 print("Invalid usage")
                 sys.exit(1)
+
+            text = input("Input: ")
 
             figlet.setFont(font=name)
             print("Output:",figlet.renderText(text))
