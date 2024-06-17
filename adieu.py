@@ -2,23 +2,20 @@
 
 def main():
     txt = "Adieu, adieu, to"
-    rep = 0
+    names = []
     try:
         while True:
-            prenom = input("Name: ")
-            name = f" {prenom},"
-            txt += name
-            rep += 1
+            names.append(input("Name: "))
 
     except EOFError:
-        if rep<=1:
-            print("\n")
+        if len(names)==0:
             print(txt)
             return
+        elif len(names) == 1:
+            print(f"{txt} {names[0]}")
         else:
-            txt = txt[:-len(name)+1]
-            print("\n")
-            print(f"{txt}and {prenom}")
+            txt2 = ", ".join(names[:-1]) + ", and " + names[-1]
+            print(f"{txt} {txt2})
             return
 
 
