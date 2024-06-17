@@ -12,11 +12,13 @@ def main():
 
     except EOFError:
         if rep<=1:
-            print("\n",txt)
+            print("\n")
+            print(txt)
             return
         else:
             txt = txt[:-len(name)+1]
-            print(f"\n{txt}and {prenom}")
+            print("\n")
+            print(f"{txt}and {prenom}")
             return
 
 
