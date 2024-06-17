@@ -21,6 +21,7 @@ def main():
             except ValueError:
                 print(error)
                 rep+=1
+        print(f"{x} + {y} = {result}")
 
     print(f"Score: {total}")
     return
