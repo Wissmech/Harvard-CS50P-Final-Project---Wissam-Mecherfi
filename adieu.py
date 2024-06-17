@@ -8,6 +8,7 @@ def main():
             names.append(input("Name: "))
 
     except EOFError:
+        print("\n")
         if len(names)==0:
             print(txt)
             return
