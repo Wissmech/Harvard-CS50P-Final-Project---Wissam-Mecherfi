@@ -18,7 +18,7 @@ def main():
                     break
                 print(error)
                 rep+=1
-            except (ValueError,Exception):
+            except ValueError:
                 pass
     print(f"Score: {total}")
     return
@@ -31,7 +31,7 @@ def get_level():
             if level!=1 and level!=2 and level!=3:
                 raise ValueError()
             return level
-        except (ValueError,Exception):
+        except ValueError:
             pass
 
 def generate_integer(lvl):
