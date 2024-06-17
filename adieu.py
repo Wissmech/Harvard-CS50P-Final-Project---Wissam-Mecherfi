@@ -1,5 +1,4 @@
 
-import sys
 
 def main():
     txt = "Adieu, adieu, to"
@@ -13,11 +12,11 @@ def main():
 
     except EOFError:
         if rep<=1:
-            print(txt)
+            print("\n",txt)
             return
         else:
             txt = txt[:-len(name)+1]
-            print(f"{txt}and {prenom}")
+            print(f"\n{txt}and {prenom}")
             return
 
 
