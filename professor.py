@@ -9,18 +9,16 @@ def main():
         x = generate_integer(lvl)
         y = generate_integer(lvl)
         result = x + y
-        rep = 0
-        while rep<3:
+        for j in range(3):
             try:
                 answer = int(input(f"{x} + {y} = "))
                 if answer==result:
                     total+=1
                     break
-                print(error)
-                rep+=1
             except ValueError:
+                pass
+            finally:
                 print(error)
-                rep+=1
         print(f"{x} + {y} = {result}")
 
     print(f"Score: {total}")
