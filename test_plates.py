@@ -26,5 +26,5 @@ def test_6():
     assert is_valid("AA22AA") == False
 
 def test_7():
-    assert is_valid(AA0) == False
-    
+    assert is_valid("AA0") == False
+
