@@ -44,3 +44,6 @@ def test_numb():
 
 def test_all():
     assert shorten("123!?!ABCaaaaAAAA") == "123!?!BC"
+
+def test_uppercase():
+    assert shorten("CMPTR") == "CMPTR"
