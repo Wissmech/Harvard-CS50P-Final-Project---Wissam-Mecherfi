@@ -43,4 +43,5 @@ def test_all():
     assert shorten("123!?!ABCaaaaAAAA") == "123!?!BC"
 
 def test_uppercase():
-    assert shorten("CAMPTR00") == "CMPTR00"
+    assert shorten("COMPUTER") == "CMPTR"
+    assert shorten("Etoile") == "tl"
