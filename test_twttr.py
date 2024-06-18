@@ -8,12 +8,9 @@ import random as r
 def test_basic():
     l = ['a','A','e','E','i','I','o','O','u','U']
     for vowel in l:
-        try:
-            num = r.randint(1,25)
-            num_vowels = vowel*num
-            assert shorten(num_vowels)
-        except AssertionError:
-            sys.exit(1)
+        num = r.randint(1,25)
+        num_vowels = vowel*num
+        assert shorten(num_vowels) == ""
     assert shorten(r.choice(l)) == ""
 
 
@@ -28,7 +25,6 @@ def gen_sentence(punctuation):
 
 def test_sentence_1():
     assert shorten(gen_sentence('_')) == "_____"
-
 
 def test_sentence_2():
     assert shorten(gen_sentence('!')) == "!!!!!"
