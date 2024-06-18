@@ -7,60 +7,12 @@ import random as r
 
 def test_basic():
     l = ['a','A','e','E','i','I','o','O','u','U']
-    try:
-        assert shorten("AAAAA") == ""
-    except AssertionError:
-        sys.exit(1)
-
-    try:
-        assert shorten("aaaaa") == ""
-    except AssertionError:
-        sys.exit(1)
-
-    try:
-        assert shorten("UUUUU") == ""
-    except AssertionError:
-        sys.exit(1)
-
-    try:
-        assert shorten("uuuuu") == ""
-    except AssertionError:
-        sys.exit(1)
-
-    try:
-        assert shorten("EEEEE") == ""
-    except AssertionError:
-        sys.exit(1)
-
-    try:
-        assert shorten("eeeee") == ""
-    except AssertionError:
-        sys.exit(1)
-
-    try:
-        assert shorten("IIIII") == ""
-    except AssertionError:
-        sys.exit(1)
-
-    try:
-        assert shorten("iiiii") == ""
-    except AssertionError:
-        sys.exit(1)
-
-    try:
-        assert shorten("OOOOO") == ""
-    except AssertionError:
-        sys.exit(1)
-
-    try:
-        assert shorten("ooooo") == ""
-    except AssertionError:
-        sys.exit(1)
-
-    try:
-        assert shorten(r.choice(l)) == ""
-    except AssertionError:
-        sys.exit(1)
+    for vowel in l:
+        try:
+            assert shorten(vowel * r.randint(1,25))
+        except AssertionError:
+            sys.exit(1)
+    assert shorten(r.choice(l)) == ""
 
 
 def gen_sentence(punctuation):
@@ -72,32 +24,22 @@ def gen_sentence(punctuation):
             s+=r.choice(l)
     return s
 
+def test_sentence_1():
+    assert shorten(gen_sentence('_')) == "_____"
 
-def test_sentences():
 
-    try:
-        assert shorten(gen_sentence('_')) == "_____"
-    except AssertionError:
-        sys.exit(1)
+def test_sentence_2():
+    assert shorten(gen_sentence('!')) == "!!!!!"
 
-    try:
-        assert shorten(gen_sentence('!')) == "!!!!!"
-    except AssertionError:
-        sys.exit(1)
+def test_sentence_3():
+    assert shorten(gen_sentence(',')) == ",,,,,"
 
-    try:
-        assert shorten(gen_sentence('?')) == "?????"
-    except AssertionError:
-        sys.exit(1)
+def test_sentence_4():
+    assert shorten(gen_sentence('-')) == "-----"
 
-    try:
-        assert shorten(gen_sentence('-')) == "-----"
-    except AssertionError:
-        sys.exit(1)
+def test_sentence_5():
+    assert shorten(gen_sentence('?')) == "?????"
 
-    try:
-        assert shorten(gen_sentence(',')) == ",,,,,"
-    except AssertionError:
-        sys.exit(1)
+
 
 
