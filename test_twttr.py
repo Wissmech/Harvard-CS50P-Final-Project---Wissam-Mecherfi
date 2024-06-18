@@ -16,10 +16,10 @@ def test_basic():
     assert shorten("iiiii") == ""
     assert shorten("OOOOO") == ""
     assert shorten("ooooo") == ""
-
     assert shorten(r.choice(l)) == ""
 
 def gen_sentence(punctuation):
+    l = ['a','A','e','E','i','I','o','O','u','U']
     s = ""
     for i in range(5):
         s+=punctuation
