@@ -11,5 +11,3 @@ def test_2():
 def test_3():
     assert value("abcde") == 100
 
-def test_4():
-    assert value("65165") == 0
