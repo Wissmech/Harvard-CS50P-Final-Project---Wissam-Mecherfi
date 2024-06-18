@@ -13,10 +13,10 @@ def main():
     except ValueError:
         print(sys.argv[1])
         print("Command-line argument is not a number")
-        sys.exit()
+        sys.exit(1)
     except IndexError:
         print("Missing command-line argument")
-        sys.exit()
+        sys.exit(1)
 
 
 def get_price():
@@ -26,6 +26,6 @@ def get_price():
         price_usd = float(price["bpi"]["USD"]["rate_float"])
         return price_usd
     except requests.RequestException:
-        sys.exit()
+        sys.exit(1)
 
 main()
