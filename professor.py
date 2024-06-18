@@ -32,8 +32,7 @@ def get_level():
         try:
             level = int(input("Level: "))
             if level not in [1,2,3]:
-                raise ValueError()
-            return level
+                return level
         except ValueError:
             pass
 
