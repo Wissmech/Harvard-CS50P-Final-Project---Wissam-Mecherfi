@@ -31,12 +31,10 @@ def get_level():
     while True:
         try:
             level = int(input("Level: "))
-            if level not in [1,2,3]:
-                raise ValueError()
-            break
+            if level in [1,2,3]:
+                return level
         except ValueError:
             pass
-    return level
 
 def generate_integer(lvl):
     if lvl not in [1,2,3]:
