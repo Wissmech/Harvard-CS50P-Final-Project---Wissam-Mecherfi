@@ -1,4 +1,6 @@
 
+
+import sys
 from twttr import shorten
 import random as r
 
