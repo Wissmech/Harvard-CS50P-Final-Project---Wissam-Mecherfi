@@ -6,6 +6,7 @@ def main():
     lvl = get_level()
     error = "EEE"
     total = 0
+    answer = 0
     for i in range(10):
         x = generate_integer(lvl)
         y = generate_integer(lvl)
@@ -37,8 +38,13 @@ def get_level():
             pass
 
 def generate_integer(lvl):
-    if lvl in [1,2,3]:
-        return random.randint(10**(lvl-1),(10**(lvl))-1)
+    match lvl:
+        case 1:
+            return random.randint(0,9)
+        case 2:
+            return random.randint(10,99)
+        case 3:
+            return random.randint(100,999)
     raise ValueError()
 
 
