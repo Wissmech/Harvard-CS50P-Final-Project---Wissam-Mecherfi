@@ -5,18 +5,61 @@ import random as r
 
 def test_basic():
     l = ['a','A','e','E','i','I','o','O','u','U']
+    try:
+        assert shorten("AAAAA") == ""
+    except AssertionError:
+        sys.exit(1)
 
-    assert shorten("AAAAA") == ""
-    assert shorten("aaaaa") == ""
-    assert shorten("UUUUU") == ""
-    assert shorten("uuuuu") == ""
-    assert shorten("EEEEE") == ""
-    assert shorten("eeeee") == ""
-    assert shorten("IIIII") == ""
-    assert shorten("iiiii") == ""
-    assert shorten("OOOOO") == ""
-    assert shorten("ooooo") == ""
-    assert shorten(r.choice(l)) == ""
+    try:
+        assert shorten("aaaaa") == ""
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten("UUUUU") == ""
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten("uuuuu") == ""
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten("EEEEE") == ""
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten("eeeee") == ""
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten("IIIII") == ""
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten("iiiii") == ""
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten("OOOOO") == ""
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten("ooooo") == ""
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten(r.choice(l)) == ""
+    except AssertionError:
+        sys.exit(1)
+
 
 def gen_sentence(punctuation):
     l = ['a','A','e','E','i','I','o','O','u','U']
@@ -29,11 +72,30 @@ def gen_sentence(punctuation):
 
 
 def test_sentences():
-    assert shorten(gen_sentence('_')) == "_____"
-    assert shorten(gen_sentence('!')) == "!!!!!"
-    assert shorten(gen_sentence('?')) == "?????"
-    assert shorten(gen_sentence('-')) == "-----"
-    assert shorten(gen_sentence(',')) == ",,,,,"
 
+    try:
+        assert shorten(gen_sentence('_')) == "_____"
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten(gen_sentence('!')) == "!!!!!"
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten(gen_sentence('?')) == "?????"
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten(gen_sentence('-')) == "-----"
+    except AssertionError:
+        sys.exit(1)
+
+    try:
+        assert shorten(gen_sentence(',')) == ",,,,,"
+    except AssertionError:
+        sys.exit(1)
 
 
