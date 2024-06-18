@@ -43,4 +43,4 @@ def test_numb():
     assert shorten("123") == "123"
 
 def test_all():
-    assert shorten("123!?!aaaaAAAA") == "123!?!"
+    assert shorten("123!?!ABCaaaaAAAA") == "123!?!BC"
