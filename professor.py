@@ -37,9 +37,9 @@ def get_level():
             pass
 
 def generate_integer(lvl):
-    if lvl not in [1,2,3]:
-        raise ValueError()
-    return random.randint(10**(lvl-1),(10**(lvl))-1)
+    if lvl in [1,2,3]:
+        return random.randint(10**(lvl-1),(10**(lvl))-1)
+    raise ValueError()
 
 
 
