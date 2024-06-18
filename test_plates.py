@@ -19,12 +19,12 @@ def test_4():
         assert is_valid(f"AA{i}") == False
 
 
-def test_5():
-    assert is_valid("123")
+# def test_5():
+#     assert is_valid("123")
 
-# def test_6():
-#     assert is_valid("AA22AA") == False
+def test_6():
+    assert is_valid("AA22AA") == False
 
-# def test_7():
-#     assert is_valid("AA0") == False
+def test_7():
+    assert is_valid("AA0") == False
 
