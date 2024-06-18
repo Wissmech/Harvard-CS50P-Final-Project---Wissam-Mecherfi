@@ -1,5 +1,5 @@
 
-
+import pytest
 import sys
 from twttr import shorten
 import random as r
@@ -39,5 +39,8 @@ def test_sentence_5():
     assert shorten(gen_sentence('?')) == "?????"
 
 
+def test_numb():
+    assert shorten("123") == "123"
 
-
+def test_all():
+    assert shorten("123!?!aaaaAAAA") == "123!?!"
