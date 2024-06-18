@@ -9,7 +9,9 @@ def test_basic():
     l = ['a','A','e','E','i','I','o','O','u','U']
     for vowel in l:
         try:
-            assert shorten(vowel * r.randint(1,25))
+            num = r.randint(1,25)
+            num_vowels = vowel*num
+            assert shorten(num_vowels)
         except AssertionError:
             sys.exit(1)
     assert shorten(r.choice(l)) == ""
