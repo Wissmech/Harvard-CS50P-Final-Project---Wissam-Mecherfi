@@ -39,9 +39,6 @@ def test_sentence_5():
     assert shorten(gen_sentence('?')) == "?????"
 
 
-def test_numb():
-    assert shorten("123") == "123"
-
 def test_all():
     assert shorten("123!?!ABCaaaaAAAA") == "123!?!BC"
 
