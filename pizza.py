@@ -21,12 +21,9 @@ def main():
 
         with open(file, newline='') as csvfile:
             reader = csv.DictReader(csvfile)
-            first_row = reader.readline().split()
-            for header in first_row:
-                headers.append(header)
+            headers = reader.fieldnames
             for row in reader:
-                r = row.split()
-                table.append(r[1:])
+                table.append(list(row.values()))
             print(tabulate(table, headers, tablefmt="grid"))
 
     except ValueError as e:
