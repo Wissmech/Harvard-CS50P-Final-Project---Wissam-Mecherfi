@@ -23,8 +23,8 @@ def main():
             reader = csv.DictReader(csvfile)
             headers = reader.fieldnames
             for row in reader:
-                table.append(list(row.values()))
-            print(tabulate(table, headers, tablefmt="grid"))
+                table.append(list(row.values()))    #reader est la version dictionnaire du fichier csv, row.keys() contient les entetes (valable pour toutes les rows) et row.values() c'est la valeur de chaque entete
+            print(tabulate.tabulate(table, headers, tablefmt="grid"))
 
     except ValueError as e:
         print(e)
