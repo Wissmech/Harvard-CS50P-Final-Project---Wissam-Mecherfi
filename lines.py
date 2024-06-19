@@ -16,7 +16,8 @@ def main():
         nb_lines = count_lines(file_path)
         print(nb_lines)
 
-    except ValueError:
+    except ValueError as e:
+        print(e)
         sys.exit(1)
 
 
