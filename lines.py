@@ -14,7 +14,7 @@ def main():
 
         file_path = sys.argv[1]
         nb_lines = count_lines(file_path)
-        return nb_lines
+        print(nb_lines)
 
     except ValueError:
         sys.exit(1)
