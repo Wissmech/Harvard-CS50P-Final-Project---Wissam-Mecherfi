@@ -18,6 +18,7 @@ def test_2():
     assert gauge(100) == 'F'
     assert gauge(99.5) == 'F'
     assert gauge(5) == "5%"
+    assert convert("1/2") == 50
 
 
 
