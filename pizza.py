@@ -17,7 +17,7 @@ def main():
         file = sys.argv[1]
         reader = csv.reader(file)
 
-        print(tabulate(reader),tablefmt="grid")
+        print(tabulate(reader,tablefmt="grid")
 
     except ValueError as e:
         print(e)
