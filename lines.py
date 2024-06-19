@@ -2,6 +2,7 @@
 import sys
 
 def main():
+    print(sys.argv,len(sys.argv))
     try:
         if len(sys.argv) == 1:
             raise ValueError("Too few command-line arguments")
@@ -35,3 +36,4 @@ def count_lines(file_path):
 
 
 
+main()
