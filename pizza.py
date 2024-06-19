@@ -14,7 +14,7 @@ def main():
         elif sys.argv[1][-4:] != ".csv":
             raise ValueError("Not a CSV file")
 
-        print(tabulate(sys.argv[1]))
+        print(tabulate(sys.argv[1]),tablefmt="grid")
 
     except ValueError as e:
         print(e)
