@@ -16,17 +16,13 @@ def main():
             raise ValueError("Not a CSV file")
 
         headers = []
-        table = []
+        table = []   # va devenir une liste de liste
         file = sys.argv[1]
 
         with open(file, newline='') as csvfile:
             reader = csv.DictReader(csvfile)
-            # headers = reader.fieldnames
-            rep= 0
+            headers = reader.fieldnames
             for row in reader:
-                if rep == 0:
-                    headers = list(row.keys())
-                    rep = 1
                 table.append(list(row.values()))    #reader est la version dictionnaire du fichier csv, row.keys() contient les entetes (valable pour toutes les rows) et row.values() c'est la valeur de chaque entete
             print(tabulate.tabulate(table, headers, tablefmt="grid"))
 
