@@ -1,6 +1,7 @@
 
 import sys
 import tabulate
+import csv
 
 
 def main():
@@ -13,9 +14,14 @@ def main():
 
         elif sys.argv[1][-4:] != ".csv":
             raise ValueError("Not a CSV file")
+        file = sys.argv[1]
+        reader = csv.reader(file)
 
-        print(tabulate(sys.argv[1]),tablefmt="grid")
+        print(tabulate(reader),tablefmt="grid")
 
     except ValueError as e:
         print(e)
         sys.exit(1)
+
+
+main()
