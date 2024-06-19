@@ -21,8 +21,12 @@ def main():
 
         with open(file, newline='') as csvfile:
             reader = csv.DictReader(csvfile)
-            headers = reader.fieldnames
+            # headers = reader.fieldnames
+            rep= 0
             for row in reader:
+                if rep == 0:
+                    headers.append(list(row.keys()))
+                    rep = 1
                 table.append(list(row.values()))    #reader est la version dictionnaire du fichier csv, row.keys() contient les entetes (valable pour toutes les rows) et row.values() c'est la valeur de chaque entete
             print(tabulate.tabulate(table, headers, tablefmt="grid"))
 
