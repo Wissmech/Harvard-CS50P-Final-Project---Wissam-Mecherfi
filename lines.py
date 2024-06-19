@@ -26,9 +26,7 @@ def count_lines(file_path):
     try:
         with open(file_path,'r') as file:
             for line in file:
-                if line.lstrip().startswith("#") or line.strip() == "":
-                    continue
-                else:
+                if not (line.lstrip().startswith("#") or line.strip() == ""):
                     nb_lines+=1
         return nb_lines
     except FileNotFoundError:
