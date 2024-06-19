@@ -14,9 +14,10 @@ def main():
 
         elif sys.argv[1][-4:] != ".csv":
             raise ValueError("Not a CSV file")
-        file = sys.argv[1]
-        reader = csv.reader(file)
 
+        file = sys.argv[1]
+        with open(file, newline='') as csvfile:
+            reader = csv.DictReader(csvfile)
         print(tabulate(reader,tablefmt="grid")
 
     except ValueError as e:
