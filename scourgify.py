@@ -25,12 +25,12 @@ def main():
             with open(file1, newline='') as csvfile1:
                 reader = csv.DictReader(csvfile1)
                 for row in reader:
-                    row = list(row.values())
+                    row = row.values()
                     first,last = row[0].split(",")
                     first = first.strip()
                     last = last.strip()
                     row = [first] + [last] + row[1]
-                    table2.append(row)
+                    table2.append(row)   #faire le truc avec le dict ici pas en bas 
 
             with open(file2, 'w', newline='') as csvfile2:
                  writer = csv.DictWriter(csvfile2, fieldnames = header2)
@@ -41,11 +41,9 @@ def main():
                     writer.writerow(row_)
 
         except FileNotFoundError:
-            print(f"Could not read {file1}")
-            sys.exit()
+            sys.exit(f"Could not read {file1}")
 
     except ValueError as e:
-        print(e)
-        sys.exit(1)
+        sys.exit(e)
 
 main()
