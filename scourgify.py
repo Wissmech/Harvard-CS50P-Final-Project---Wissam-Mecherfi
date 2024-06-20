@@ -20,28 +20,41 @@ def main():
         header2 = ["first","last","house"]
         table2 = []
 
-        try:
+        if not is_open_file(file1):
+            raise FileNotFoundError(f"Could not read {file1}")
 
-            with open(file1, newline='') as csvfile1:
-                reader = csv.DictReader(csvfile1)
-                for row in reader:
-                    row = row.values()
-                    first,last = row[0].split(",")
-                    first = first.strip()
-                    last = last.strip()
-                    row = {"first" : first, "last" : last, "house" : row[1]}
-                    table2.append(row)
 
-            with open(file2, 'w', newline='') as csvfile2:
-                 writer = csv.DictWriter(csvfile2, fieldnames = header2)
-                 writer.writeheader()
-                 for row in range(len(table2)):
-                    writer.writerow(row)
+        with open(file1, newline='') as csvfile1:
+            reader = csv.DictReader(csvfile1)
+            for row in reader:
+                row = row.values()
+                first,last = row[0].split(",")
+                first = first.strip()
+                last = last.strip()
+                row = {"first" : first, "last" : last, "house" : row[1]}
+                table2.append(row)
 
-        except FileNotFoundError:
-            sys.exit(f"Could not read {file1}",1)
+        with open(file2, 'w', newline='') as csvfile2:
+            writer = csv.DictWriter(csvfile2, fieldnames = header2)
+            writer.writeheader()
+            for row in table2:
+                writer.writerow(row)
 
+    except FileNotFoundError as e:
+        sys.exit(e)
     except ValueError as e:
         sys.exit(e)
+
+
+
+
+def is_open_file(file_path):   #return true si le file existe et false sinon
+    try:
+        with open(file_path,'r') as file:
+            pass
+    except FileNotFoundError:
+        return False
+    return True
+
 
 main()
