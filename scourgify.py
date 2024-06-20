@@ -28,9 +28,9 @@ def main():
             reader = csv.DictReader(csvfile1)
             for row in reader:
                 row = list(row.values())
-                first,last = row[0].split(",")
+                last,first = row[0].split(",")
                 first = first.strip()
-                last = last
+                last = last.strip()
                 row = {"first" : first, "last" : last, "house" : row[1]}
                 table2.append(row)
 
@@ -39,8 +39,6 @@ def main():
             writer.writeheader()
             for row in table2:
                 writer.writerow(row)
-
-        return file2
 
     except FileNotFoundError as e:
         sys.exit(e)
