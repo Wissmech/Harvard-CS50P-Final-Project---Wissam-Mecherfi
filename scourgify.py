@@ -27,7 +27,7 @@ def main():
         with open(file1, newline='') as csvfile1:
             reader = csv.DictReader(csvfile1)
             for row in reader:
-                row = row.values()
+                row = list(row.values())
                 first,last = row[0].split(",")
                 first = first.strip()
                 last = last.strip()
