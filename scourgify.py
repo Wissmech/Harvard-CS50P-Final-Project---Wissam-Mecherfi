@@ -40,6 +40,8 @@ def main():
             for row in table2:
                 writer.writerow(row)
 
+        return file2
+
     except FileNotFoundError as e:
         sys.exit(e)
     except ValueError as e:
