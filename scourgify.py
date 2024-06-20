@@ -39,7 +39,7 @@ def main():
                     writer.writerow(row)
 
         except FileNotFoundError:
-            sys.exit(f"Could not read {file1}")
+            sys.exit(f"Could not read {file1}",1)
 
     except ValueError as e:
         sys.exit(e)
