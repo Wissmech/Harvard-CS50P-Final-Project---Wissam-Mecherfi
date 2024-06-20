@@ -30,7 +30,7 @@ def main():
                 row = list(row.values())
                 first,last = row[0].split(",")
                 first = first.strip()
-                last = last.strip()
+                last = last
                 row = {"first" : first, "last" : last, "house" : row[1]}
                 table2.append(row)
 
