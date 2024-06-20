@@ -42,7 +42,7 @@ def main():
 
         except FileNotFoundError:
             print(f"Could not read {file1}")
-            sys.exit(1)
+            sys.exit()
 
     except ValueError as e:
         print(e)
