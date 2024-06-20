@@ -30,14 +30,14 @@ def main():
                     first = first.strip()
                     last = last.strip()
                     row = [first] + [last] + row[1]
-                    table2.append(row)   #faire le truc avec le dict ici pas en bas 
+                    table2.append(row)   #faire le truc avec le dict ici pas en bas
 
             with open(file2, 'w', newline='') as csvfile2:
                  writer = csv.DictWriter(csvfile2, fieldnames = header2)
                  writer.writeheader()
                  for i in range(len(table2)):
                     liste = table2[i]
-                    row_ = {header2[i]:liste[i] for i in range(len(header2))}
+                    row_ = {header2[i]:liste[i] for i in range(len(header2))}   #peut apporter des problemes 
                     writer.writerow(row_)
 
         except FileNotFoundError:
