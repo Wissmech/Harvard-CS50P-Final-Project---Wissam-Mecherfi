@@ -29,16 +29,14 @@ def main():
                     first,last = row[0].split(",")
                     first = first.strip()
                     last = last.strip()
-                    row = [first] + [last] + row[1]
-                    table2.append(row)   #faire le truc avec le dict ici pas en bas
+                    row = {"first" : first, "last" : last, "house" : row[1]}
+                    table2.append(row)
 
             with open(file2, 'w', newline='') as csvfile2:
                  writer = csv.DictWriter(csvfile2, fieldnames = header2)
                  writer.writeheader()
-                 for i in range(len(table2)):
-                    liste = table2[i]
-                    row_ = {header2[i]:liste[i] for i in range(len(header2))}   #peut apporter des problemes 
-                    writer.writerow(row_)
+                 for row in range(len(table2)):
+                    writer.writerow(row)
 
         except FileNotFoundError:
             sys.exit(f"Could not read {file1}")
