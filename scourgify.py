@@ -4,7 +4,7 @@ import sys
 
 
 def main():
-     try:
+    try:
         if len(sys.argv) < 2:
             raise ValueError("Too few command-line arguments")
 
