@@ -28,11 +28,12 @@ def is_error(file1,file2):
 
         extension1 = os.path.splitext(file1)[1]
         extension2 = os.path.splitext(file2)[1]
+        print(extension1)
 
         if not os.path.exists(file1):
             raise ValueError("Input does not exist")
 
-        elif extension1 not in ["png","jpg","jpeg"] or extension2 not in ["png","jpg","jpeg"]:
+        elif extension1 not in [".png",".jpg",".jpeg"] or extension2 not in [".png",".jpg",".jpeg"]:
             raise ValueError("Invalid output")
 
         elif extension1 != extension2:
