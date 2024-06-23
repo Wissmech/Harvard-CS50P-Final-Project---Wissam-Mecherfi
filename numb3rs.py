@@ -1,6 +1,5 @@
 
 import re
-import sys
 
 
 def main():
@@ -8,8 +7,11 @@ def main():
 
 
 def validate(ip):
-    pattern = r"^[0-2]?[0-5]?[0-5]\.([0-2]?[0-5]?[0-5]\.){2}[0-2]?[0-5]?[0-5]$"
+    s = r"([1-2][0-5][0-5]|[1-9][0-9]|[0-9])"
+    pattern = rf"^{s}\.{s}\.{s}\.{s}$"
     return bool(re.fullmatch(pattern,ip))
+
+
 
 
 if __name__ == "__main__":
