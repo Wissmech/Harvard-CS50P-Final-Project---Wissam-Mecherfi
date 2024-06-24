@@ -8,17 +8,14 @@ def main():
 
 
 def parse(s):
-    p = 0
-    c = 0
     pattern_ytb = r'youtube'
-    if protocol := re.search(pattern_ytb,s,flags = re.IGNORECASE):
-        p = protocol.group(1)
-    else: return p
+    if ytb := re.search(pattern_ytb,s,flags = re.IGNORECASE):
+        ytb = ytb.group(1)
+        if not ytb: return None
     pattern_code = r'embed/([a-z0-9]+)"'
     if code := re.search(pattern_code,s, flags = re.IGNORECASE):
-        c = code.group(1)
-    else: return c
-    s = f"{p}://youtu.be/{c}"
+        code = code.group(1)
+    s = f"https://youtu.be/{code}"
     return s
 
 
