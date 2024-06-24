@@ -16,13 +16,10 @@ def test_1():
 def test_2():
     assert validate("127.0.0.0") == True
     assert validate("255.255.255.255") == True
-    # assert validate("   255.255.255.255") == True
 
 def test_3():
-    ip = f"{randint(0,255)}."*3+f"{randint(0,255)}"
-    i = randint(1,3)
-    if int(ip.split('.')[0])<0 or int(ip.split('.')[0])>255:
-        assert validate(ip) == False
-    elif int(ip.split('.')[i])<0 or int(ip.split('.')[i])>255:
+    ip = f"{randint(0,500)}."*3+f"{randint(0,500)}"
+    i = randint(1,4)
+    if int(ip.split('.')[i])<0 or int(ip.split('.')[i])>255:
         assert validate(ip) == False
 
