@@ -9,11 +9,14 @@ def test_1():
     assert validate("-1.0.0.0") == False
     assert validate("cat") == False
     assert validate("255.255.255.?????") == False
-
+    assert validate("256.256.256.256") == False
+    assert validate("") == False
+    assert validate("255.255.255.255.255.255") == False
 
 def test_2():
     assert validate("127.0.0.0") == True
     assert validate("255.255.255.255") == True
+    assert validate("   255.255.255.255") == True
 
 def test_3():
     ip = f"{randint(0,255)}."*3+f"{randint(0,255)}"
