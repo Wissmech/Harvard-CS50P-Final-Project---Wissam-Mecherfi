@@ -1,9 +1,11 @@
 
 
 from numb3rs import validate
+from random import randint
 
 
 def test_1():
+    ip = f"{randint(0,255)}."*3+f"{randint(0,255)}"
     assert validate("266.0.0.0") == False
     assert validate("-1.0.0.0") == False
     assert validate("cat") == False
