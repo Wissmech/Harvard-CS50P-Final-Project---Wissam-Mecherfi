@@ -10,7 +10,8 @@ def test_1():
     assert validate("-1.0.0.0") == False
     assert validate("cat") == False
     assert validate("255.255.255.?????") == False
-    assert validate(ip) == False if int(ip.split('.')[0])<0 or int(ip.split('.')[0])>255
+    if int(ip.split('.')[0])<0 or int(ip.split('.')[0])>255:
+        assert validate(ip) == False
 
 
 def test_2():
