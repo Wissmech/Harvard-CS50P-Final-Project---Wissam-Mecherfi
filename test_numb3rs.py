@@ -16,6 +16,9 @@ def test_1():
     assert validate("1.1000.1.1") == False
     assert validate("1.1.1000.1") == False
     assert validate("1.1.1.1000") == False
+    assert validate("1") == False
+    assert validate("1.1") == False
+    assert validate("1.1.1") == False
 
 def test_2():
     assert validate("127.0.0.0") == True
