@@ -17,8 +17,6 @@ def convert(s):
 
         if time := re.search(pattern,s):
 
-            print()
-
             first_h = int(time.group('first_hour'))
             first_t = time.group('_h_')
             second_h = int(time.group('second_hour'))
