@@ -5,43 +5,43 @@ import sys
 
 
 def main():
-    try:
-        result = convert(input("Hours: "))
-        if result == "" or None:
-            raise ValueError()
-        print(result)
-    except ValueError:
-        sys.exit(1)
+    print(convert(input("Hours: ")))
 
 
 def convert(s):
     result = ""
     try:
         nb1 = r"(1[0-2]|[1-9])"
-        nb2 = r"[0-5][0-9]"
+        nb2 = r"[0-9]?[0-9]"
         pattern = rf"(?P<first_hour>{nb1})(:(?P<first_min>{nb2}))? (?P<_h_>(A|P))M to (?P<second_hour>{nb1})(:(?P<second_min>{nb2}))? (?P<_m_>(A|P))M"
 
         if time := re.search(pattern,s):
+
+            print()
+
             first_h = int(time.group('first_hour'))
             first_t = time.group('_h_')
             second_h = int(time.group('second_hour'))
             second_t = time.group('_m_')
 
-            if first_h == second_h and first_t == second_t :
-                raise ValueError()
-
             first_m, second_m = format_min(time.group('first_min'),time.group('second_min'))
             first_h,second_h = format_tw(first_t,second_t,first_h,second_h)
+
+            if first_h == second_h and first_t == second_t :
+                raise ValueError("ValueError")
+
+            elif first_m == None or second_m == None:
+                raise ValueError("ValueError")
 
             result = f"{first_h:02}:{first_m:02} to {second_h:02}:{second_m:02}"
 
             return result
 
         else:
-            raise ValueError()
+            raise ValueError("ValueError")
 
-    except ValueError:
-        sys.exit(1)
+    except ValueError as e:
+        sys.exit(e)
 
 
 def format_tw(first_t,second_t,first_h,second_h):
@@ -75,15 +75,19 @@ def format_min(first_m,second_m):
         case (None,None):
             first_m = 0
             second_m = 0
-        case (None,_):
+        case (None,i):
             first_m = 0
-            second_m = int(second_m)
-        case (_, None):
-            first_m = int(first_m)
+            if int(i)>59 or int(i)<0 or i!=f"{i:02}":
+                second_m = None
+        case (i, None):
+            if int(i)>59 or int(i)<0 or i!=f"{i:02}":
+                first_m = None
             second_m = 0
-        case (_,_):
-            first_m = int(first_m)
-            second_m = int(second_m)
+        case (i,j):
+            if int(i)>59 or int(i)<0 or i!=f"{i:02}":
+                first_m = None
+            if int(j)>59 or int(j)<0 or j!=f"{j:02}":
+                second_m = None
     return first_m,second_m
 
 
