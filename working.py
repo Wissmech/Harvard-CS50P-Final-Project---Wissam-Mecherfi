@@ -5,7 +5,12 @@ import sys
 
 
 def main():
-    print(convert(input("Hours: ")))
+    try:
+        result = convert(input("Hours: "))
+        if result == "" or None:
+            raise ValueError()
+    except ValueError:
+        sys.exit(1)
 
 
 def convert(s):
