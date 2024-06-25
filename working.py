@@ -10,35 +10,31 @@ def main():
 
 def convert(s):
     result = ""
-    try:
-        nb1 = r"(1[0-2]|[1-9])"
-        nb2 = r"[0-9]?[0-9]"
-        pattern = rf"(?P<first_hour>{nb1})(:(?P<first_min>{nb2}))? (?P<_h_>(A|P))M to (?P<second_hour>{nb1})(:(?P<second_min>{nb2}))? (?P<_m_>(A|P))M"
+    nb1 = r"(1[0-2]|[1-9])"
+    nb2 = r"[0-9]?[0-9]"
+    pattern = rf"(?P<first_hour>{nb1})(:(?P<first_min>{nb2}))? (?P<_h_>(A|P))M to (?P<second_hour>{nb1})(:(?P<second_min>{nb2}))? (?P<_m_>(A|P))M"
 
-        if time := re.search(pattern,s):
+    if time := re.search(pattern,s):
 
-            first_h = int(time.group('first_hour'))
-            first_t = time.group('_h_')
-            second_h = int(time.group('second_hour'))
-            second_t = time.group('_m_')
+        first_h = int(time.group('first_hour'))
+        first_t = time.group('_h_')
+        second_h = int(time.group('second_hour'))
+        second_t = time.group('_m_')
 
-            first_m, second_m = format_min(time.group('first_min'),time.group('second_min'))
-            first_h,second_h = format_tw(first_t,second_t,first_h,second_h)
+        first_m, second_m = format_min(time.group('first_min'),time.group('second_min'))
+        first_h,second_h = format_tw(first_t,second_t,first_h,second_h)
 
-            if first_h == second_h and first_t == second_t :
-                raise ValueError
-
-            elif first_m == None or second_m == None:
-                raise ValueError
-
-            result = f"{first_h:02}:{first_m:02} to {second_h:02}:{second_m:02}"
-
-            return result
-
-        else:
+        if first_h == second_h and first_t == second_t :
             raise ValueError
 
-    except ValueError:
+        elif first_m == None or second_m == None:
+            raise ValueError
+
+        result = f"{first_h:02}:{first_m:02} to {second_h:02}:{second_m:02}"
+
+        return result
+
+    else:
         raise ValueError
 
 def format_tw(first_t,second_t,first_h,second_h):
@@ -63,6 +59,7 @@ def format_tw(first_t,second_t,first_h,second_h):
                 first_h+=12
             if second_h!=12:
                 second_h+=12
+
     return first_h,second_h
 
 
@@ -85,6 +82,7 @@ def format_min(first_m,second_m):
                 first_m = None
             if int(j)>59 or int(j)<0 or j!=f"{j:02}":
                 second_m = None
+
     return first_m,second_m
 
 
