@@ -9,6 +9,7 @@ def main():
         result = convert(input("Hours: "))
         if result == "" or None:
             raise ValueError()
+        print(result)
     except ValueError:
         sys.exit(1)
 
