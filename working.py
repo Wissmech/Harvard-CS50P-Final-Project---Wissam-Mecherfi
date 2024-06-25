@@ -26,21 +26,20 @@ def convert(s):
             first_h,second_h = format_tw(first_t,second_t,first_h,second_h)
 
             if first_h == second_h and first_t == second_t :
-                raise ValueError("ValueError")
+                raise ValueError
 
             elif first_m == None or second_m == None:
-                raise ValueError("ValueError")
+                raise ValueError
 
             result = f"{first_h:02}:{first_m:02} to {second_h:02}:{second_m:02}"
 
             return result
 
         else:
-            raise ValueError("ValueError")
+            raise ValueError
 
-    except ValueError as e:
-        sys.exit(e)
-
+    except ValueError:
+        raise ValueError
 
 def format_tw(first_t,second_t,first_h,second_h):
 
