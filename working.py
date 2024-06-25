@@ -5,8 +5,13 @@ import sys
 
 
 def main():
-    print(convert(input("Hours: ")))
-
+    try:
+        result = convert(input("Hours: ")))
+        if result == False:
+            raise ValueError("ValueError")
+        print(result)
+    except ValueError as e:
+        sys.exit(e)
 
 def convert(s):
     result = ""
@@ -26,21 +31,19 @@ def convert(s):
             first_h,second_h = format_tw(first_t,second_t,first_h,second_h)
 
             if first_h == second_h and first_t == second_t :
-                raise ValueError("ValueError")
-
+                return False
             elif first_m == None or second_m == None:
-                raise ValueError("ValueError")
+                return False
 
             result = f"{first_h:02}:{first_m:02} to {second_h:02}:{second_m:02}"
 
             return result
 
         else:
-            raise ValueError("ValueError")
+            return False
 
-    except ValueError as e:
-        sys.exit(e)
-
+    except ValueError:
+        return False
 
 def format_tw(first_t,second_t,first_h,second_h):
 
