@@ -6,7 +6,7 @@ import sys
 
 def main():
     try:
-        result = convert(input("Hours: ")))
+        result = convert(input("Hours: "))
         if result == False:
             raise ValueError("ValueError")
         print(result)
