@@ -16,3 +16,4 @@ def test_2():
 
 def test_3():
     assert count("cat") == 0
+    assert count("yum um yumum") == 1
