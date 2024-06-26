@@ -9,7 +9,7 @@ def main():
 
 def count(s):
     pattern = r"\bum\b"
-    if rep := re.search(pattern,s):
+    if rep := re.findall(pattern,s):
         return len(rep)
 
 
