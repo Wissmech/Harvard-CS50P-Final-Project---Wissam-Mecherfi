@@ -1,7 +1,14 @@
 
 
-from working import convert,format_min,format_tw
+from working import convert
 import pytest
+
+
+def main():
+    test_1()
+    test_2()
+    test_3()
+
 
 def test_1():
     with pytest.raises(ValueError):
@@ -30,3 +37,6 @@ def test_3():
     assert convert("5 AM to 9 PM") == "05:00 to 21:00"
     assert convert("5:00 AM to 9 PM") == "05:00 to 21:00"
     assert convert("12:59 AM to 9 PM") == "00:59 to 21:00"
+
+if __name__ == "__main__":
+    main()
