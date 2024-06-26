@@ -8,7 +8,7 @@ def main():
 
 
 def count(s):
-    pattern = r"\bum\b"
+    pattern = r"\b(um)\b"
     if rep := re.findall(pattern,s):
         return len(rep)
 
