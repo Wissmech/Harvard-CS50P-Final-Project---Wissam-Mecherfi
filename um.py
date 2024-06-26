@@ -8,7 +8,7 @@ def main():
 
 
 def count(s):
-    pattern = r"(\Wum\W| um |\Wum | um\W|^um|\Wum$)"
+    pattern = r"\bum\b"
     if rep := re.search(pattern,s):
         return len(rep)
 
