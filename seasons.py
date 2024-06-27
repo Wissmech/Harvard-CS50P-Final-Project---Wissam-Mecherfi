@@ -61,7 +61,7 @@ class Date:
         born_date = date(born_date.get_year(),born_date.get_month(),born_date.get_day())   # on convertit la born_date en type : datetime.day
         current_time = date.today()
         time_delta = current_time - born_date
-        tot_minutes = time_delta.total_seconds()/60
+        tot_minutes = int(time_delta.total_seconds()/60)
         return tot_minutes
 
 
