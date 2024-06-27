@@ -85,7 +85,7 @@ def main():
     date = Date(input("Date of Birth: "))
     date_min = Date.time_delta_min(date)
     date_min_str = p.number_to_words(date_min).capitalize()
-    pattern = r'\band\b'
+    pattern = r'\band\b '
     repl = ""
     date_min_str = re.sub(pattern,repl,date_min_str)
     print(f"{date_min_str} minutes")
