@@ -17,7 +17,7 @@ class Date:
 
     @date.setter
     def date(self,datetime):
-        pattern = r"^(?P<year>[0-2][0-9][0-9][0-9])-(?P<month>(1[0-2]|0[0-9]))-(?P<day>(0[1-9]|[1-2][0-9]|3[0-1]))$"   # pas sur pour month d'autoriser 00
+        pattern = r"^(?P<year>[0-2][0-9][0-9][0-9])-(?P<month>(1[0-2]|0?[1-9]))-(?P<day>(0?[1-9]|[1-2][0-9]|3[0-1]))$"
 
         if match:= re.search(pattern,datetime):
             if match.group('year') == None or match.group('month') == None or match.group('day') == None:
@@ -59,7 +59,7 @@ class Date:
     def time_delta_min(cls,born_date):    #born_date est de type Date
 
         born_date = date(born_date.get_year(),born_date.get_month(),born_date.get_day())   # on convertit la born_date en type : datetime.day
-        current_time = datetime.date.today()
+        current_time = date.today()
         time_delta = current_time - born_date
         tot_minutes = time_delta.total_seconds()/60
         return tot_minutes
@@ -84,8 +84,8 @@ class Date:
 def main():
     date = Date(input("Date of Birth: "))
     date_min = Date.time_delta_min(date)
-    date_min_str = p.number_to_words(date_min)
-    print(date_min_str)
+    date_min_str = p.number_to_words(date_min).capitalize()
+    print(f"{date_min_str} minutes")
 
 if __name__ == "__main__":
     main()
