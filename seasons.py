@@ -1,7 +1,11 @@
 
 import sys
 import re
+import inflect
 from datetime import date
+
+
+p = inflect.engine()
 
 class Date:
     def __init__(self,datetime):
@@ -79,8 +83,9 @@ class Date:
 
 def main():
     date = Date(input("Date of Birth: "))
-    print(Date.time_delta_min(date))
-
+    date_min = Date.time_delta_min(date)
+    date_min_str = p.number_to_words(date_min)
+    print(date_min_str)
 
 if __name__ == "__main__":
     main()
