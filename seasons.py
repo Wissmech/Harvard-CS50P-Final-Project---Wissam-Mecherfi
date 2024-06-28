@@ -79,16 +79,17 @@ class Date:
 # print(Date(str(datetime.date.today())))  ->   (2024, 6, 27)
 
 
-
-
 def main():
-    date = Date(input("Date of Birth: "))
-    date_min = Date.time_delta_min(date)
+    print(nb_txt(input("Date of Birth: ")))
+
+def nb_txt(datee):
+    datee = Date(datee)
+    date_min = Date.time_delta_min(datee)
     date_min_str = p.number_to_words(date_min).capitalize()
-    pattern = r'\band\b '
+    pattern = r'\band\b '   # the space count ... =)
     repl = ""
     date_min_str = re.sub(pattern,repl,date_min_str)
-    print(f"{date_min_str} minutes")
+    return (f"{date_min_str} minutes")
 
 if __name__ == "__main__":
     main()
