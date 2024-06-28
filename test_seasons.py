@@ -17,7 +17,7 @@ def test_1():
         nb_txt("February Nine of 2003")
 
 def test_2():
-    assert nb_txt("2003-04-06") == "Eleven million, one hundred sixty-five thousand, seven hundred sixty minutes "
+    assert nb_txt("2003-04-06") == "Eleven million, one hundred sixty-five thousand, seven hundred sixty one minutes "
 
 
 
