@@ -3,10 +3,9 @@
 
 
 class Jar:
-    def __init__(self, capacity=12,size = 0):
-            self.jar = []          # i decided to use a list for the 'structure' of the jar
+    def __init__(self, capacity=12):
             self.capacity = capacity
-            self.size = size
+            self.size = 0
 
     def __str__(self):
         return self.size*"🍪"
@@ -15,17 +14,12 @@ class Jar:
         if n+self.size>self.capacity:
             raise ValueError
         else:
-            for i in range(n):
-                self.jar.append("🍪")
             self.size += n
 
     def withdraw(self, n):
         if n>self.size:
             raise ValueError
-        else:
-            for i in range(n):
-                self.jar.pop()
-            self.size -= n
+        self.size -= n
 
 
     @property
@@ -53,13 +47,13 @@ class Jar:
             raise ValueError
         self._size = size
 
-# def main():
-#     cookie_jar = Jar(12)
-#     cookie_jar.deposit(5)
-#     cookie_jar.withdraw(3)
-#     print(cookie_jar.capacity)
-#     print(cookie_jar)
-#     print(cookie_jar.size)
+def main():
+    cookie_jar = Jar(12)
+    cookie_jar.deposit(5)
+    cookie_jar.withdraw(3)
+    print(cookie_jar.capacity)
+    print(cookie_jar)
+    print(cookie_jar.size)
 
 
 
@@ -68,7 +62,7 @@ class Jar:
 #     main()
 
 
-jar = Jar(0)
-print(jar.size)
-jar.deposit(2)
-print(jar.size)
+# jar = Jar(0)
+# print(jar.size)
+# jar.deposit(2)
+# print(jar.size)
