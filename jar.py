@@ -17,12 +17,15 @@ class Jar:
         else:
             for i in range(n):
                 self.jar.append("🍪")
+            self.size += n
 
     def withdraw(self, n):
         if len(self.jar)-n<0:
             raise ValueError
         else:
-            for i in range(n): self.jar.remove("🍪")
+            for i in range(n): self.jar.pop()
+            self.size -= n
+
 
     @property
     def capacity(self):
@@ -50,10 +53,16 @@ class Jar:
     def size(self,size):
         if size>self.capacity:
             raise ValueError
-        self._size = len(self.jar)
+        self._size = size
+
+def main():
+    cookie_jar = Jar(12)
+    cookie_jar.deposit(5)
+    cookie_jar.withdraw(3)
+    print(cookie_jar.capacity)
+    print(cookie_jar)
+    print(cookie_jar.size)
 
 
-cookie_jar = Jar(12)
-cookie_jar.deposit(5)
-cookie_jar.withdraw(3)
-print(cookie_jar)
+if __name__ == "__main__":
+    main()
