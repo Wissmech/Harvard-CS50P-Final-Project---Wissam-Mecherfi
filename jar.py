@@ -47,13 +47,13 @@ class Jar:
             raise ValueError
         self._size = size
 
-def main():
-    cookie_jar = Jar(12)
-    cookie_jar.deposit(5)
-    cookie_jar.withdraw(3)
-    print(cookie_jar.capacity)
-    print(cookie_jar)
-    print(cookie_jar.size)
+# def main():
+#     cookie_jar = Jar(12)
+#     cookie_jar.deposit(5)
+#     cookie_jar.withdraw(3)
+#     print(cookie_jar.capacity)
+#     print(cookie_jar)
+#     print(cookie_jar.size)
 
 
 
