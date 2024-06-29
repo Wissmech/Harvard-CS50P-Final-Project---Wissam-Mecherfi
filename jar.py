@@ -3,7 +3,7 @@
 
 
 class Jar:
-    def __init__(self, capacity=12,size = 0):
+    def __init__(self, capacity,size = 0):
             self.jar = []          # i decided to use a list for the 'structure' of the jar
             self.capacity = capacity
             self.size = size
@@ -51,3 +51,5 @@ class Jar:
         if size>self.capacity:
             raise ValueError
         self._size = len(self.jar)
+
+
