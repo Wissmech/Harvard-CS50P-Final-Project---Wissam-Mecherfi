@@ -53,7 +53,7 @@ class Jar:
         self._size = len(self.jar)
 
 
-# cookie_jar = Jar(-3)
-# cookie_jar.deposit(5)
-# cookie_jar.withdraw(3)
-# print(cookie_jar)
+cookie_jar = Jar(12)
+cookie_jar.deposit(5)
+cookie_jar.withdraw(3)
+print(cookie_jar)
