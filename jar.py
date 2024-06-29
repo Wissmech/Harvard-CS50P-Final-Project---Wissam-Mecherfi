@@ -12,7 +12,7 @@ class Jar:
         return len(self.jar)*"🍪"
 
     def deposit(self, n):
-        if n+len(self.jar)>self.capacity:
+        if n+self.size>self.capacity:
             raise ValueError
         else:
             for i in range(n):
@@ -20,7 +20,7 @@ class Jar:
             self.size += n
 
     def withdraw(self, n):
-        if len(self.jar)-n<0:
+        if n>self.size:
             raise ValueError
         else:
             for i in range(n): self.jar.pop()
@@ -40,10 +40,7 @@ class Jar:
         except (ValueError,TypeError):
             raise ValueError
 
-
     ########
-
-
 
     @property
     def size(self):
