@@ -22,7 +22,7 @@ class Jar:
         if len(self.jar)-n<0:
             raise ValueError
         else:
-            for i range(n): self.jar.remove("🍪")
+            for i in range(n): self.jar.remove("🍪")
 
     @property
     def capacity(self):
@@ -53,3 +53,7 @@ class Jar:
         self._size = len(self.jar)
 
 
+# cookie_jar = Jar(-3)
+# cookie_jar.deposit(5)
+# cookie_jar.withdraw(3)
+# print(cookie_jar)
