@@ -3,7 +3,7 @@ from fpdf import FPDF
 
 
 def main():
-
+    
     name = input("Name: ")
 
     pdf = FPDF(orientation="P", format = "A4")
