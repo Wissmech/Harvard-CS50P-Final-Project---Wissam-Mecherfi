@@ -1,0 +1,54 @@
+
+LIBRARY:
+
+I have used all of these libraries:
+
+1)random
+2)csv
+3)time
+4)math
+5)pyfliget (more precisely Figlet, as for the fourth week)
+6)threading
+7)re
+8)os
+"9)project, for the test_project file"
+
+DATASETS:
+
+I have used two kaggle's dataset, which are :
+this one : https://www.kaggle.com/datasets/omkarborikar/top-10000-popular-movies/data
+and this one : https://www.kaggle.com/datasets/mexwell/movie-quotes
+
+
+and then I merge them with the following code :
+
+def main():
+    headers =["original_title","popularity","release_date","overview","quote"]
+    table_finale = []
+    file_movies ="new_movies_data.csv"    #this file is the file downloaded from kaggle but cleaner (with the None objects removed)
+    file_quotes ="new_quotes_data.csv"    #this file is the file downloaded from kaggle but cleaner (with the None objects removed)
+    final_dataset ="final_dataset.csv"
+    movie_dict = {}
+    with open(file_movies,newline='',encoding='utf-8') as csvfile2:
+        reader2 = csv.DictReader(csvfile2)
+        for row2 in reader2:
+            title = row2['original_title'].strip()
+            movie_dict[title]= {"popularity": row2['popularity'].strip(),"release_date": row2['release_date'].strip(),"overview": row2['overview'].strip()}
+
+    with open(file_quotes,newline='', encoding='utf-8') as csvfile1:
+        reader1 = csv.DictReader(csvfile1)
+        for row1 in reader1:
+            title =row1['title'].strip()
+            quote = row1['quote'].strip()
+            if title in movie_dict:
+                table_finale.append({"original_title":row1['title'].strip(),"popularity":movie_dict[title]["popularity"],"release_date":movie_dict[title]["release_date"],"overview": movie_dict[title]["overview"],"quote": quote})
+
+    with open(final_dataset,'w',newline='',encoding='utf-8') as csvfile3:
+        writer = csv.DictWriter(csvfile3,fieldnames=headers)
+        writer.writeheader()
+        for row in table_finale:
+            writer.writerow(row)
+
+
+
+Thus I obtained the csv file called : 'final_dataset.csv' which gather the title,popularity,quote,release date and an overview of each films
