@@ -1,3 +1,20 @@
+# Final Project - Harvard Certificate: CS50P
+
+This repository contains the final project developed as part of the **CS50P - Introduction to Programming with Python**, a course offered by Harvard University.
+
+## Project Description
+
+- **Language**: Python
+- **Purpose**: This project demonstrates the programming skills and concepts learned during the course.
+- **Certificate**: Harvard University's CS50P Certificate of Completion.
+
+---
+Feel free to explore the code and provide feedback!
+
+    
+-----------------------------------------------------------------------------------------------------------------------------    
+    
+    
     # The Quozz
     #### Video Demo:  https://www.youtube.com/watch?v=wjpkwfx9G_E
     #### Description:
